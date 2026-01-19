@@ -379,9 +379,9 @@ export default async function HomePage() {
               <div>
                 <h3 className="font-semibold text-gray-900 mb-2">Kontak</h3>
                 <p className="text-gray-600">
-                  Telepon: +62 812 3456 7890
+                  Telepon: +62 813 2658 0343
                   <br />
-                  Email: banksampah@penggarutan.desa.id
+                  Email: kkn058penggarutan@gmail.com
                 </p>
               </div>
               <div className="sm:col-span-2">

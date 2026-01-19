@@ -15,6 +15,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Bank Sampah Digital - Desa Penggarutan",
+  icons: {
+    icon: "/logokkn.png",
+  },
   description:
     "Bank Sampah Digital untuk masyarakat Desa Penggarutan, Bumiayu, Brebes. Ubah sampah menjadi tabungan!",
 };
