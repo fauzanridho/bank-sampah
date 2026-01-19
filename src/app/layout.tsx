@@ -15,11 +15,13 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Bank Sampah Digital - Desa Penggarutan",
-  icons: {
-    icon: "/logokkn.png",
-  },
   description:
     "Bank Sampah Digital untuk masyarakat Desa Penggarutan, Bumiayu, Brebes. Ubah sampah menjadi tabungan!",
+  icons: {
+    icon: [{ url: "/logokkn.png", type: "image/png" }],
+    shortcut: "/logokkn.png",
+    apple: "/logokkn.png",
+  },
 };
 
 export default function RootLayout({

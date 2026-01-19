@@ -3,12 +3,20 @@
 import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 import { Recycle, Menu, X, User, LogOut } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/Button";
 
 export function Header() {
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Show consistent UI during hydration
+  const showAuthButtons = mounted && status !== "loading";
 
   return (
     <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
@@ -55,7 +63,9 @@ export function Header() {
 
           {/* Auth Buttons */}
           <div className="hidden md:flex items-center gap-3">
-            {session ? (
+            {!showAuthButtons ? (
+              <div className="w-24 h-8 bg-gray-100 rounded animate-pulse"></div>
+            ) : session ? (
               <div className="flex items-center gap-3">
                 <Link
                   href={session.user.role === "ADMIN" ? "/admin" : "/dashboard"}
@@ -136,7 +146,9 @@ export function Header() {
               Kontak
             </Link>
             <div className="pt-4 border-t border-gray-200 space-y-2">
-              {session ? (
+              {!showAuthButtons ? (
+                <div className="w-full h-10 bg-gray-100 rounded animate-pulse"></div>
+              ) : session ? (
                 <>
                   <Link
                     href={
