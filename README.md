@@ -229,6 +229,14 @@ npm run db:seed      # Seed database
 npm run db:studio    # Open Prisma Studio
 ```
 
+## 📝 Dokumentasi
+
+Dokumentasi lengkap project ini tersedia di folder [`docs/`](docs/):
+- **Laporan Project**: [`docs/laporan/LAPORAN_BANK_SAMPAH.md`](docs/laporan/LAPORAN_BANK_SAMPAH.md)
+- **Cara Menggunakan**: [`docs/README.md`](docs/README.md)
+
+Laporan dapat dikonversi ke format PDF/Word menggunakan Pandoc atau tools online.
+
 ## 🤝 Kontribusi
 
 1. Fork repository
