@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { neonAuth } from "@/lib/auth/server";
+import { getNeonAuth } from "@/lib/auth/server";
 import bcrypt from "bcryptjs";
 
 export async function POST(request: Request) {
@@ -35,7 +35,8 @@ export async function POST(request: Request) {
     }
 
     // Provision identity in Neon Auth (Managed Better Auth)
-    if (process.env.NEON_AUTH_BASE_URL && process.env.NEON_AUTH_COOKIE_SECRET) {
+    const neonAuth = getNeonAuth();
+    if (neonAuth) {
       const { error: neonAuthError } = await neonAuth.signUp.email({
         email,
         name,
